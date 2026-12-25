@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Happy New Year Ciarshaa 💞</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--pink:#ff4f9a;--pink2:#ff8fc8;--gold:#ffd36b;--ink:#fff3f8;--night:#120818}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;font-family:Quicksand,system-ui,sans-serif;color:var(--ink)}
+  #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  .ui{position:fixed;inset:0;pointer-events:none;display:none}
+  .ui.on{display:block}
+  .ui button{pointer-events:auto}
+  .btn{font-family:Quicksand,sans-serif;font-weight:700;font-size:17px;color:#fff;background:linear-gradient(135deg,#ff6cb0,#ff2f7f);border:0;border-radius:999px;padding:15px 32px;box-shadow:0 0 26px rgba(255,79,154,.65),inset 0 1px 0 rgba(255,255,255,.35);cursor:pointer;letter-spacing:.3px;transition:transform .15s}
+  .btn:active{transform:scale(.95)}
+  .bottom{position:absolute;left:50%;bottom:calc(8% + env(safe-area-inset-bottom));transform:translateX(-50%);opacity:0;transition:opacity 1s;white-space:nowrap}
+  .bottom.show{opacity:1}
+  .bottom:active{transform:translateX(-50%) scale(.95)}
+  .bottom:not(.show){pointer-events:none!important}
+  .subs{position:absolute;left:0;right:0;top:37%;padding:0 26px;display:flex;flex-direction:column;gap:18px;text-align:center}
+  .subs p{margin:0;font-size:16px;line-height:1.55;font-weight:700}
+  .subs p:nth-child(1){color:#ffe7f3}
+  .subs p:nth-child(2){color:#fff2cf}
+  .w{display:inline-block;opacity:0;transform:translateY(10px);filter:blur(4px)}
+  .subs p.show .w{animation:wordIn .8s forwards,glow 2.6s ease-in-out infinite}
+  @keyframes wordIn{to{opacity:1;transform:none;filter:none}}
+  @keyframes glow{0%,100%{text-shadow:0 0 6px rgba(255,120,190,.9),0 0 16px rgba(255,79,154,.6)}50%{text-shadow:0 0 10px rgba(255,220,150,.95),0 0 26px rgba(255,79,154,.9)}}
+  .hint{position:absolute;left:0;right:0;top:calc(14px + env(safe-area-inset-top));text-align:center;font-size:14px;color:rgba(255,230,242,.8);opacity:0;transition:opacity 1.2s;padding:0 62px}
+  .hint.show{opacity:1}
+  #touchHint{position:absolute;left:0;right:0;bottom:calc(2.5% + env(safe-area-inset-bottom));text-align:center;font-size:14px;color:rgba(255,220,240,.65)}
+  #s2ui{display:none;align-items:center;justify-content:center}
+  #s2ui.on{display:flex}
+  .card{pointer-events:auto;width:min(86vw,360px);background:rgba(22,10,30,.9);border:1px solid rgba(255,143,200,.25);border-radius:28px;padding:30px 22px 26px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(255,79,154,.15);transition:opacity .7s,transform .7s;animation:cardIn .9s cubic-bezier(.2,.8,.2,1)}
+  .card.hide{opacity:0;transform:scale(.9);pointer-events:none}
+  @keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.95)}}
+  .card img{width:150px;height:150px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px rgba(255,143,200,.5),0 0 34px rgba(255,79,154,.55);animation:bob 3s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+  .card h1{margin:0;font-family:"Dancing Script",cursive;font-size:31px;line-height:1.25;color:#ffd9ec;text-shadow:0 0 18px rgba(255,79,154,.6);text-wrap:balance}
+  #viewer{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(8,4,16,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .35s;padding:24px}
+  #viewer.on{opacity:1;pointer-events:auto}
+  #viewer img{max-width:86vw;max-height:66vh;border-radius:20px;box-shadow:0 0 40px rgba(255,79,154,.45);transform:scale(.9);transition:transform .35s}
+  #viewer.on img{transform:none}
+  #viewer p{margin:0;max-width:84vw;text-align:center;font-size:17px;line-height:1.5;font-weight:700;color:#ffe7f3;text-shadow:0 0 12px rgba(255,79,154,.6);text-wrap:pretty}
+  #viewer small{color:rgba(255,230,242,.55);font-size:14px}
+  #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .45s}
+  #fade.on{opacity:1}
+  #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000;color:var(--pink2);font-size:16px;transition:opacity .6s;z-index:5}
+  #musicBtn{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,143,200,.45);background:rgba(30,12,36,.65);color:#ffd9ec;font-size:19px;display:block;z-index:4;cursor:pointer;animation:musicPulse 1.6s ease-in-out infinite}
+  #musicBtn.playing{animation:musicSpin 4s linear infinite;box-shadow:0 0 16px rgba(255,79,154,.55)}
+  #musicBtn.muted{opacity:.6}
+  @keyframes musicPulse{50%{box-shadow:0 0 0 8px rgba(255,79,154,.18)}}
+  @keyframes musicSpin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<div id="s1ui" class="ui">
+  <div class="subs"><p id="sub1"></p><p id="sub2"></p></div>
+  <button id="btnOpen" class="btn bottom"></button>
+  <div id="touchHint"></div>
+</div>
+
+<div id="s2ui" class="ui">
+  <div class="card" id="card">
+    <img src="beruang.jpg" alt="Maskot beruang lucu memeluk hati">
+    <h1 id="cardTitle"></h1>
+    <button id="btnGalaxy" class="btn"></button>
+  </div>
+</div>
+
+<div id="s3ui" class="ui">
+  <div class="hint" id="hint3"></div>
+  <button id="btnMemories" class="btn bottom"></button>
+</div>
+
+<div id="s4ui" class="ui">
+  <div class="hint" id="hint4"></div>
+  <button id="btnBack" class="btn bottom"></button>
+</div>
+
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Foto kenangan">
+  <img id="viewerImg" alt="">
+  <p id="viewerCap"></p>
+  <small id="viewerClose"></small>
+</div>
+<button id="musicBtn" class="muted" aria-label="Musik nyala/mati" aria-pressed="false">&#9835;</button>
+<div id="fade"></div>
+<div id="loading">Menyiapkan hadiah untukmu...</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+/* ============ SEMUA TEKS (silakan edit) ============ */
+const TEKS = {
+  judulPartikel: ['Happy New Year', 'Ciarshaa sayang', 'cantikkkkkk💞💞💞'],
+  sub: [
+    'ii kok kalender bohong sih, katanya kalo merah libur, tapi kok cintakuu padamu ga ada liburnya😝🤣',
+    'kenapa kalender cuman nyampe setahun? karena kalo selamanya itu cintaa kita berdua yang tidak akan pernah habis masanya sayangkuuu😘'
+  ],
+  sentuhMusik: 'Sentuh layar untuk menyalakan musik ♪',
+  tombolBuka: 'Buka Galaksimu',
+  kartuJudul: 'Galaksi Cinta Untukmu Ciarshaa Imutt Cantikkk💞',
+  tombolKartu: 'Masuk ke Galaksi 💗',
+  teksOrbit: 'Happy New Year 2027 Ciarshaaa Sayangg Cantikkkk💗💗💗',
+  petunjukGalaksi: 'Geser untuk memutar • Cubit untuk zoom',
+  tombolKenangan: 'Kenangan Kita',
+  petunjukPlanet: 'Cubit untuk zoom ke cincin • Ketuk foto untuk melihat',
+  tombolKembali: 'Kembali ke Galaksi',
+  tutupFoto: 'Ketuk di mana saja untuk menutup',
+  labelKartu: 'Kenangan Kita',
+  caption: [
+    'Hari pertama aku sadar, senyummu itu rumah 💗',
+    'Jalan berdua, dunia rasanya cuma milik kita',
+    'Kamu cantik banget di sini, sumpah 😍',
+    'Ketawa bareng kamu = obat paling ampuh',
+    'Momen kecil yang selalu aku ingat',
+    'Makasih udah sabar sama aku ya sayang',
+    'Foto favoritku, karena ada kamu',
+    'Semoga tahun ini kita makin banyak cerita',
+    'Aku sayang kamu lebih dari kemarin',
+    'Selamanya sama kamu ya, Ciarshaa 💞'
+  ]
+};
+const JUMLAH_FOTO = 10;
+/* =================================================== */
+
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const rand = (a, b) => a + Math.random() * (b - a);
+const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+const col = h => new THREE.Color(h);
+
+/* ---------- Renderer ---------- */
+const canvas = $('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+let pr = Math.min(window.devicePixelRatio || 1, 4);
+const U_VIEWH = { value: 1 }, U_PR = { value: pr }, U_MAXPT = { value: 64 };
+const composer = new EffectComposer(renderer);
+const renderPass = new RenderPass(new THREE.Scene(), new THREE.PerspectiveCamera());
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 1, 0.5, 0);
+composer.addPass(renderPass); composer.addPass(bloom); composer.addPass(new OutputPass());
+
+function applySize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setPixelRatio(pr); renderer.setSize(w, h, false);
+  composer.setPixelRatio(pr); composer.setSize(w, h);
+  U_VIEWH.value = h * pr; U_PR.value = pr; U_MAXPT.value = 90 * pr;
+  for (const s of [S1, G, P]) s && s.resize(w, h);
+}
+
+/* ---------- Textures ---------- */
+function canvasTex(c) { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+function glowTex(stops) {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  stops.forEach(([o, s]) => g.addColorStop(o, s)); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  return canvasTex(c);
+}
+function heartPath(x, cx, cy, s) {
+  x.beginPath(); x.moveTo(cx, cy + s * 0.35);
+  x.bezierCurveTo(cx - s * 0.9, cy - s * 0.25, cx - s * 0.45, cy - s * 0.95, cx, cy - s * 0.45);
+  x.bezierCurveTo(cx + s * 0.45, cy - s * 0.95, cx + s * 0.9, cy - s * 0.25, cx, cy + s * 0.35);
+  x.closePath();
+}
+function blurHeartTex() {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d'); x.shadowColor = '#ff2d55'; x.shadowBlur = 22; x.fillStyle = 'rgba(255,60,95,0.85)';
+  heartPath(x, 64, 74, 70); x.fill(); x.shadowBlur = 8; x.fill();
+  return canvasTex(c);
+}
+
+/* ---------- Shaders ---------- */
+const PS = 'float psz(float s, vec4 mv){ return min(s * uViewH * projectionMatrix[1][1] * 0.5 / max(-mv.z, 0.1), uMaxPt); }';
+const DOT_FRAG = `varying vec3 vColor; varying float vA;
+void main(){ vec2 c = gl_PointCoord - 0.5; float d = dot(c,c) * 4.0; if (d > 1.0) discard; gl_FragColor = vec4(vColor, pow(1.0 - d, 1.8) * vA); }`;
+function pointsMat(vertex, uniforms = {}, blending = THREE.AdditiveBlending) {
+  return new THREE.ShaderMaterial({
+    uniforms: { uViewH: U_VIEWH, uMaxPt: U_MAXPT, uPR: U_PR, uTime: { value: 0 }, ...uniforms },
+    vertexShader: `uniform float uViewH; uniform float uMaxPt; uniform float uPR; uniform float uTime; ${PS}\n${vertex}`,
+    fragmentShader: DOT_FRAG, transparent: true, depthWrite: false, blending
+  });
+}
+
+function makeStars(n, rMin, rMax) {
+  const pos = new Float32Array(n * 3), sz = new Float32Array(n), rd = new Float32Array(n), cl = new Float32Array(n * 3);
+  const pal = [col('#ffffff'), col('#ffe6f2'), col('#d9ecff'), col('#fff1cc')];
+  for (let i = 0; i < n; i++) {
+    const v = new THREE.Vector3().randomDirection().multiplyScalar(rand(rMin, rMax));
+    pos.set([v.x, v.y, v.z], i * 3); sz[i] = rand(0.8, 2.4); rd[i] = Math.random();
+    const c = pal[i % 4]; cl.set([c.r, c.g, c.b], i * 3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aSize', new THREE.BufferAttribute(sz, 1));
+  g.setAttribute('aRand', new THREE.BufferAttribute(rd, 1)); g.setAttribute('color', new THREE.BufferAttribute(cl, 3));
+  const m = pointsMat(`attribute float aSize; attribute float aRand; attribute vec3 color; varying vec3 vColor; varying float vA;
+    void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); gl_Position = projectionMatrix * mv;
+    gl_PointSize = aSize * uPR; vColor = color * 0.8; vA = 0.45 + 0.55 * sin(uTime * (0.8 + aRand * 2.5) + aRand * 60.0); }`);
+  const p = new THREE.Points(g, m); p.frustumCulled = false; return p;
+}
+
+
+/* ---------- Efek suara (backsound sinkron animasi) ---------- */
+const SFX = (() => {
+  let ctx = null, out = null, noise = null, enabled = false;
+  function init() {
+    if (ctx) { ctx.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    ctx = new AC(); out = ctx.createGain(); out.gain.value = 0.55;
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
+    const dl = ctx.createDelay(1), fb = ctx.createGain(), wet = ctx.createGain();
+    dl.delayTime.value = 0.23; fb.gain.value = 0.35; wet.gain.value = 0.28;
+    out.connect(comp); out.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(comp); comp.connect(ctx.destination);
+    noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = noise.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  const ok = () => enabled && ctx && ctx.state === 'running';
+  function chain(pan, nodes) {
+    let last = nodes[0]; for (let i = 1; i < nodes.length; i++) { last.connect(nodes[i]); last = nodes[i]; }
+    if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); last.connect(p); p.connect(out); } else last.connect(out);
+  }
+  function env(g, t, a, peak, dur) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); }
+  function noiseSrc(t, dur) { const n = ctx.createBufferSource(); n.buffer = noise; n.loop = true; n.start(t, Math.random()); n.stop(t + dur + 0.1); return n; }
+  function tone(t, f, dur, peak, type = 'sine', pan = 0, f2) {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur); env(g, t, 0.01, peak, dur); chain(pan, [o, g]); o.start(t); o.stop(t + dur + 0.05);
+  }
+  const PENTA = [1046.5, 1174.7, 1318.5, 1568, 1760, 2093, 2349.3, 2637, 3136];
+  return {
+    unlock() { init(); enabled = true; },
+    setEnabled(v) { enabled = v; if (v) init(); },
+    launch(pan = 0, v = 1) {
+      if (!ok()) return; const t = ctx.currentTime, n = noiseSrc(t, 1.4), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+      bp.type = 'bandpass'; bp.Q.value = 6; bp.frequency.setValueAtTime(500, t); bp.frequency.exponentialRampToValueAtTime(2600, t + 1.3);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18 * v, t + 0.25); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+      chain(pan, [n, bp, g]); tone(t, 900, 1.2, 0.02 * v, 'sine', pan, 2200);
+    },
+    boom(pan = 0, v = 1) {
+      if (!ok()) return; const t = ctx.currentTime, n = noiseSrc(t, 1.8), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+      lp.type = 'lowpass'; lp.frequency.setValueAtTime(1400, t); lp.frequency.exponentialRampToValueAtTime(120, t + 1.4);
+      env(g, t, 0.005, 0.55 * v, 1.7); chain(pan, [n, lp, g]); tone(t, 110, 0.7, 0.45 * v, 'sine', pan, 38);
+      for (let k = 0; k < 14; k++) {
+        const ct = t + 0.25 + Math.random() * 1.3, cn = noiseSrc(ct, 0.05), hp = ctx.createBiquadFilter(), cg = ctx.createGain();
+        hp.type = 'highpass'; hp.frequency.value = 3000 + Math.random() * 3000; env(cg, ct, 0.002, 0.12 * v * Math.random(), 0.05);
+        chain(pan + (Math.random() - 0.5) * 0.6, [cn, hp, cg]);
+      }
+    },
+    shimmer(dur = 4, v = 1) {
+      if (!ok()) return; const t = ctx.currentTime;
+      for (let k = 0; k < 26; k++) { const at = t + (k / 26) * dur + Math.random() * 0.1; tone(at, PENTA[Math.floor(Math.random() * PENTA.length)], 1.2, 0.045 * v, 'sine', -0.8 + 1.6 * (k / 26)); }
+    },
+    chime(v = 1) { if (!ok()) return; const t = ctx.currentTime; [1318.5, 1568, 2093, 2637].forEach((f, i) => tone(t + i * 0.09, f, 1.4, 0.07 * v, 'sine', (i - 1.5) * 0.3)); },
+    whoosh(dur = 1.2, v = 1) {
+      if (!ok()) return; const t = ctx.currentTime, n = noiseSrc(t, dur), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+      bp.type = 'bandpass'; bp.Q.value = 1.4; bp.frequency.setValueAtTime(250, t); bp.frequency.exponentialRampToValueAtTime(3200, t + dur * 0.55); bp.frequency.exponentialRampToValueAtTime(300, t + dur);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3 * v, t + dur * 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      chain(0, [n, bp, g]);
+    },
+    galaxyBurst() {
+      if (!ok()) return; const t = ctx.currentTime;
+      this.boom(0, 1.3); this.whoosh(9, 0.8);
+      [65.4, 98, 130.8, 196].forEach((f, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.06 / (i + 1), t + 3 + i); g.gain.exponentialRampToValueAtTime(0.0001, t + 11);
+        chain((i - 1.5) * 0.4, [o, g]); o.start(t); o.stop(t + 11.2);
+      });
+    },
+    rise(v = 1) { if (!ok()) return; const t = ctx.currentTime; [523.3, 659.3, 784, 1046.5, 1318.5, 1568, 2093].forEach((f, i) => tone(t + i * 0.32, f, 1.8, 0.07 * v, 'sine', (i - 3) * 0.2)); },
+    thump(v = 1) {
+      if (!ok()) return; const t = ctx.currentTime; tone(t, 75, 0.28, 0.5 * v, 'sine', 0, 42);
+      const n = noiseSrc(t, 0.06), lp = ctx.createBiquadFilter(), g = ctx.createGain(); lp.type = 'lowpass'; lp.frequency.value = 400; env(g, t, 0.003, 0.12 * v, 0.07); chain(0, [n, lp, g]);
+    },
+    sparkle() { if (!ok()) return; const t = ctx.currentTime; [2093, 2637, 3136, 3520].forEach((f, i) => tone(t + i * 0.05, f, 0.7, 0.05, 'sine', (i - 1.5) * 0.4)); },
+    soft() { if (!ok()) return; tone(ctx.currentTime, 1568, 0.5, 0.04, 'sine', 0, 1046.5); }
+  };
+})();
+
+/* ---------- Kembang api ---------- */
+const PALETTES = [
+  ['#7ec8ff', '#cfe9ff', '#ffffff', '#a8dcff'],
+  ['#ffd36b', '#ffb43b', '#fff1c2', '#ffe08f'],
+  ['#ff6fb5', '#ff9ad1', '#ffd1e8', '#ff4f9a']
+].map(p => p.map(col));
+class Fireworks {
+  constructor({ max = 5000, scale = 1, spawn, interval = [0.6, 1.2], burst = 240, sound = null }) {
+    Object.assign(this, { max, scale, spawn, interval, burst, sound, cursor: 0, rockets: [], timer: 0.2, active: true, time: 0 });
+    this.p = new Float32Array(max * 3); this.v = new Float32Array(max * 3); this.base = new Float32Array(max * 3);
+    this.life = new Float32Array(max); this.maxLife = new Float32Array(max).fill(1); this.sz0 = new Float32Array(max);
+    this.cl = new Float32Array(max * 3); this.sz = new Float32Array(max);
+    const g = new THREE.BufferGeometry();
+    this.aPos = new THREE.BufferAttribute(this.p, 3).setUsage(THREE.DynamicDrawUsage);
+    this.aCol = new THREE.BufferAttribute(this.cl, 3).setUsage(THREE.DynamicDrawUsage);
+    this.aSz = new THREE.BufferAttribute(this.sz, 1).setUsage(THREE.DynamicDrawUsage);
+    g.setAttribute('position', this.aPos); g.setAttribute('color', this.aCol); g.setAttribute('aSize', this.aSz);
+    this.points = new THREE.Points(g, pointsMat(`attribute float aSize; attribute vec3 color; varying vec3 vColor; varying float vA;
+      void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); gl_Position = projectionMatrix * mv;
+      gl_PointSize = aSize > 0.0 ? psz(aSize, mv) : 0.0; vColor = color; vA = 1.0; }`));
+    this.points.frustumCulled = false;
+  }
+  emit(x, y, z, vx, vy, vz, life, c, size) {
+    const i = this.cursor; this.cursor = (i + 1) % this.max; const j = i * 3;
+    this.p[j] = x; this.p[j + 1] = y; this.p[j + 2] = z; this.v[j] = vx; this.v[j + 1] = vy; this.v[j + 2] = vz;
+    this.base[j] = c.r; this.base[j + 1] = c.g; this.base[j + 2] = c.b;
+    this.life[i] = life; this.maxLife[i] = life; this.sz0[i] = size;
+  }
+  explode(r) {
+    const s = this.scale, mixed = Math.random() < 0.2, pal = PALETTES[Math.floor(Math.random() * 3)];
+    const sp = rand(8.5, 11) * s, d = new THREE.Vector3();
+    for (let k = 0; k < this.burst; k++) {
+      d.randomDirection(); const v = sp * (k % 5 === 0 ? rand(0.3, 0.8) : rand(0.9, 1.05));
+      const p = mixed ? PALETTES[k % 3] : pal;
+      this.emit(r.x, r.y, r.z, d.x * v, d.y * v, d.z * v, rand(1.5, 2.6), p[k % p.length], rand(0.28, 0.5) * s);
+    }
+    this.emit(r.x, r.y, r.z, 0, 0, 0, 0.3, col('#ffffff'), 2.6 * s);
+  }
+  update(dt) {
+    this.time += dt; const s = this.scale;
+    if (this.active) { this.timer -= dt; if (this.timer <= 0) { const o = this.spawn(); this.rockets.push({ ...o, vx: rand(-1, 1) * s, vy: rand(24, 30) * s }); if (this.sound) this.sound('launch', o); this.timer = rand(...this.interval); } }
+    const gold = PALETTES[1][2], white = PALETTES[0][2];
+    for (let k = this.rockets.length - 1; k >= 0; k--) {
+      const r = this.rockets[k]; r.x += r.vx * dt; r.y += r.vy * dt; r.vy *= Math.exp(-0.25 * dt);
+      for (let q = 0; q < 2; q++) this.emit(r.x + rand(-.1, .1) * s, r.y, r.z, rand(-.4, .4) * s, rand(-2, -.5) * s, rand(-.4, .4) * s, rand(.4, .8), gold, .22 * s);
+      this.emit(r.x, r.y, r.z, 0, 0, 0, 0.05, white, .7 * s);
+      if (r.y >= r.ty) { this.explode(r); if (this.sound) this.sound('boom', r); this.rockets.splice(k, 1); }
+    }
+    const drag = Math.exp(-1.6 * dt), g = 3.2 * s * dt;
+    for (let i = 0; i < this.max; i++) {
+      if (this.life[i] <= 0) { if (this.sz[i] !== 0) this.sz[i] = 0; continue; }
+      this.life[i] -= dt; const j = i * 3;
+      this.v[j] *= drag; this.v[j + 1] = this.v[j + 1] * drag - g; this.v[j + 2] *= drag;
+      this.p[j] += this.v[j] * dt; this.p[j + 1] += this.v[j + 1] * dt; this.p[j + 2] += this.v[j + 2] * dt;
+      let a = Math.max(this.life[i], 0) / this.maxLife[i]; a *= a;
+      const tw = a * (0.7 + 0.3 * Math.sin(this.time * 28 + i));
+      this.cl[j] = this.base[j] * tw; this.cl[j + 1] = this.base[j + 1] * tw; this.cl[j + 2] = this.base[j + 2] * tw;
+      this.sz[i] = this.sz0[i] * (0.35 + 0.65 * a);
+    }
+    this.aPos.needsUpdate = this.aCol.needsUpdate = this.aSz.needsUpdate = true;
+  }
+}
+
+/* ---------- Kontrol orbit ---------- */
+class Orbit {
+  constructor(cam, o) { Object.assign(this, { cam, theta: 0, phi: 1.3, minPhi: 0.35, maxPhi: 1.8, vT: 0, vP: 0, idle: 99, auto: 0.1, dragging: false, input: true }, o); this.goalR = this.radius; }
+  rotate(dx, dy) { this.vT = -dx * 0.006; this.vP = -dy * 0.005; this.theta += this.vT; this.phi = clamp(this.phi + this.vP, this.minPhi, this.maxPhi); this.idle = 0; }
+  zoom(f) { this.goalR = clamp(this.goalR * f, this.minR, this.maxR); this.idle = 0; }
+  update(dt) {
+    this.idle += dt;
+    if (!this.dragging) {
+      this.theta += this.vT * dt * 60; this.phi = clamp(this.phi + this.vP * dt * 60, this.minPhi, this.maxPhi);
+      const k = Math.exp(-dt * 3.5); this.vT *= k; this.vP *= k;
+      this.theta += this.auto * dt * smooth(2, 4, this.idle);
+    }
+    this.radius += (this.goalR - this.radius) * (1 - Math.exp(-dt * 7));
+    const { theta, phi, radius, target } = this, sp = Math.sin(phi);
+    this.cam.position.set(target.x + radius * sp * Math.sin(theta), target.y + radius * Math.cos(phi), target.z + radius * sp * Math.cos(theta));
+    this.cam.lookAt(target);
+  }
+}
+
+const portrait = () => innerWidth < innerHeight;
+function visibleSize(cam, dist) { const h = 2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * dist; return { h, w: h * cam.aspect }; }
+
+/* =============== ADEGAN 1: KEMBANG API =============== */
+function createScene1() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#000000');
+  const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 500); camera.position.set(0, 0, 60);
+  scene.add(makeStars(900, 150, 250));
+  const fwSound = (type, o) => { if (currentName !== 's1') return; const v = visibleSize(camera, 60), pan = clamp(o.x / (v.w / 2), -1, 1) * 0.8; type === 'launch' ? SFX.launch(pan, 0.6) : SFX.boom(pan, 0.75); };
+  const fw = new Fireworks({ max: 6000, scale: 1, burst: 260, interval: [0.5, 1.0], sound: fwSound, spawn: () => {
+    const v = visibleSize(camera, 60); return { x: rand(-0.38, 0.38) * v.w, y: -v.h / 2 - 2, z: rand(-18, -4), ty: rand(-0.12, 0.3) * v.h };
+  } });
+  scene.add(fw.points);
+
+  /* teks partikel */
+  const W = 1200, lines = TEKS.judulPartikel, cx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  let fs = 180; cx.font = `700 ${fs}px "Dancing Script", cursive`;
+  for (const l of lines) fs = Math.min(fs, 180 * (W * 0.94) / cx.measureText(l).width);
+  const lh = fs * 1.22, H = Math.ceil(lh * lines.length + fs * 0.4);
+  cx.canvas.width = W; cx.canvas.height = H;
+  cx.font = `700 ${fs}px "Dancing Script", cursive`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  const grad = cx.createLinearGradient(0, 0, 0, H); grad.addColorStop(0, '#fff6d6'); grad.addColorStop(0.45, '#ffd36b'); grad.addColorStop(1, '#ff8fc8');
+  cx.fillStyle = grad; lines.forEach((l, i) => cx.fillText(l, W / 2, fs * 0.2 + lh * (i + 0.5)));
+  const data = cx.getImageData(0, 0, W, H).data;
+  let filled = 0; for (let i = 3; i < data.length; i += 4) if (data[i] > 140) filled++;
+  const step = Math.max(3, Math.ceil(Math.sqrt(filled / 9000)));
+  const tg = [], st = [], dl = [], rd = [], cl = [], tmp = new THREE.Color();
+  for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) {
+    const k = (y * W + x) * 4; if (data[k + 3] <= 140) continue;
+    tg.push(x - W / 2, H / 2 - y);
+    st.push(rand(-30, 30), rand(-55, -25), rand(-20, 10));
+    dl.push(1.0 + (x / W) * 2.2 + Math.random() * 0.5); rd.push(Math.random());
+    tmp.setRGB(data[k] / 255, data[k + 1] / 255, data[k + 2] / 255, THREE.SRGBColorSpace); cl.push(tmp.r * .8, tmp.g * .8, tmp.b * .8);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(st.length), 3));
+  g.setAttribute('aTarget', new THREE.Float32BufferAttribute(tg, 2)); g.setAttribute('aStart', new THREE.Float32BufferAttribute(st, 3));
+  g.setAttribute('aDelay', new THREE.Float32BufferAttribute(dl, 1)); g.setAttribute('aRand', new THREE.Float32BufferAttribute(rd, 1));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(cl, 3));
+  const tm = pointsMat(`attribute vec2 aTarget; attribute vec3 aStart; attribute float aDelay; attribute float aRand; attribute vec3 color;
+    uniform float uScale; uniform float uSize; uniform vec2 uOffset; varying vec3 vColor; varying float vA;
+    void main(){
+      float p = clamp((uTime - aDelay) / 1.8, 0.0, 1.0); float e = 1.0 - pow(1.0 - p, 3.0);
+      vec3 pos = mix(aStart, vec3(aTarget * uScale + uOffset, 0.0), e);
+      pos.xy += vec2(sin(uTime * 1.3 + aRand * 40.0), cos(uTime * 1.1 + aRand * 30.0)) * 0.05 * e;
+      pos.x += sin(p * 3.14159) * 3.0 * (aRand - 0.5);
+      vec4 mv = modelViewMatrix * vec4(pos, 1.0); gl_Position = projectionMatrix * mv;
+      gl_PointSize = psz(uSize * (1.0 + (1.0 - e) * 1.2), mv);
+      vColor = color * (0.85 + 0.15 * sin(uTime * 4.0 + aRand * 60.0)) * (1.0 + (1.0 - e) * 1.5);
+      vA = smoothstep(0.0, 0.12, p);
+    }`, { uScale: { value: 1 }, uSize: { value: 1 }, uOffset: { value: new THREE.Vector2() } });
+  const text = new THREE.Points(g, tm); text.frustumCulled = false; scene.add(text);
+
+  let t = 0; const ui = { s1: false, s2: false, btn: false };
+  return {
+    scene, camera, bloom: [0.95, 0.45, 0.05],
+    resize(w, h) {
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+      const v = visibleSize(camera, 60), band = 0.25 * v.h;
+      const sc = Math.min((v.w * 0.92) / W, band / H);
+      tm.uniforms.uScale.value = sc; tm.uniforms.uSize.value = step * sc * 1.35;
+      tm.uniforms.uOffset.value.set(0, (0.5 - 0.195) * v.h);
+    },
+    update(dt) {
+      t += dt; tm.uniforms.uTime.value = t; fw.update(dt);
+      if (!ui.sh && t > 1.0) { ui.sh = true; SFX.shimmer(4.2, 1); }
+      if (!ui.s1 && t > 5.6) { ui.s1 = true; SFX.chime(0.8); $('sub1').classList.add('show'); }
+      if (!ui.s2 && t > 8.2) { ui.s2 = true; SFX.chime(0.8); $('sub2').classList.add('show'); }
+      if (!ui.btn && t > 11) { ui.btn = true; SFX.sparkle(); $('btnOpen').classList.add('show'); }
+    }
+  };
+}
+
+/* =============== ADEGAN 2 & 3: GALAKSI =============== */
+function createGalaxy() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#040108');
+  const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 800);
+  const orbit = new Orbit(camera, { target: new THREE.Vector3(0, 5.5, 0), radius: portrait() ? 46 : 32, minR: 14, maxR: 80, phi: 1.3, input: false, auto: 0.12 });
+  scene.add(makeStars(2500, 200, 360));
+
+  /* piringan spiral */
+  const N = 26000, aR = new Float32Array(N), aAng = new Float32Array(N), aY = new Float32Array(N), aS = new Float32Array(N), aRd = new Float32Array(N), cl = new Float32Array(N * 3);
+  const cIn = col('#ffe3f1'), cMid = col('#ff6fae'), cOut = col('#c2185b'), cW = col('#ffffff'), cRed = col('#ff2d55'), c = new THREE.Color();
+  for (let i = 0; i < N; i++) {
+    const r = 1.6 + Math.pow(Math.random(), 1.5) * 21, haze = Math.random() < 0.15;
+    aR[i] = r; aAng[i] = (i % 3) * Math.PI * 2 / 3 + r * 0.33 + (haze ? rand(0, Math.PI * 2) : gauss() * 0.55 * (0.4 + r / 22));
+    aY[i] = gauss() * 0.9 * (1.05 - r / 24); aRd[i] = Math.random();
+    aS[i] = Math.random() < 0.03 ? rand(0.28, 0.4) : rand(0.07, 0.22);
+    const t = r / 22; t < 0.35 ? c.copy(cIn).lerp(cMid, t / 0.35) : c.copy(cMid).lerp(cOut, (t - 0.35) / 0.65);
+    const q = Math.random(); if (q < 0.1) c.copy(cW); else if (q < 0.16) c.copy(cRed);
+    c.multiplyScalar((haze ? 0.12 : 0.2 + Math.random() * 0.22) * (1.1 - t * 0.5)); cl.set([c.r, c.g, c.b], i * 3);
+  }
+  const gg = new THREE.BufferGeometry();
+  gg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3));
+  [['aR', aR], ['aAng', aAng], ['aY', aY], ['aSize', aS], ['aRand', aRd]].forEach(([n, a]) => gg.setAttribute(n, new THREE.BufferAttribute(a, 1)));
+  gg.setAttribute('color', new THREE.BufferAttribute(cl, 3));
+  const galMat = pointsMat(`attribute float aR; attribute float aAng; attribute float aY; attribute float aSize; attribute float aRand; attribute vec3 color;
+    uniform float uForm; varying vec3 vColor; varying float vA;
+    void main(){
+      float f = clamp(uForm * 1.6 - (aR / 22.0) * 0.6 - aRand * 0.15, 0.0, 1.0); f = f * f * (3.0 - 2.0 * f);
+      float r = mix(0.4 + aRand * 0.8, aR, f);
+      float ang = aAng + uTime * (1.4 / (aR + 3.0)) - (1.0 - f) * 6.0;
+      vec4 mv = modelViewMatrix * vec4(cos(ang) * r, aY * f, sin(ang) * r, 1.0); gl_Position = projectionMatrix * mv;
+      gl_PointSize = psz(aSize, mv); vColor = color * (1.0 + (1.0 - f) * 0.6);
+      vA = smoothstep(0.0, 0.12, uForm) * (0.35 + 0.65 * f);
+    }`, { uForm: { value: 0 } });
+  const galaxy = new THREE.Points(gg, galMat); galaxy.frustumCulled = false; scene.add(galaxy);
+
+  /* ledakan ke arah kamera */
+  const BN = 9000, bDir = new Float32Array(BN * 3), bSp = new Float32Array(BN), bS = new Float32Array(BN), bR = new Float32Array(BN), bC = new Float32Array(BN * 3);
+  const bPal = ['#ff6fb1', '#ffffff', '#ff2d55', '#ffc2de'].map(col);
+  for (let i = 0; i < BN; i++) { bSp[i] = rand(6, 26); bS[i] = rand(0.12, 0.42); bR[i] = Math.random(); const p = bPal[i % 4]; bC.set([p.r, p.g, p.b], i * 3); }
+  const bg = new THREE.BufferGeometry();
+  bg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(BN * 3), 3));
+  const bDirAttr = new THREE.BufferAttribute(bDir, 3); bg.setAttribute('aDir', bDirAttr);
+  bg.setAttribute('aSpeed', new THREE.BufferAttribute(bSp, 1)); bg.setAttribute('aSize', new THREE.BufferAttribute(bS, 1));
+  bg.setAttribute('aRand', new THREE.BufferAttribute(bR, 1)); bg.setAttribute('color', new THREE.BufferAttribute(bC, 3));
+  const burstMat = pointsMat(`attribute vec3 aDir; attribute float aSpeed; attribute float aSize; attribute float aRand; attribute vec3 color;
+    uniform float uT; varying vec3 vColor; varying float vA;
+    void main(){
+      float t = max(uT, 0.0); float d = aSpeed * (1.0 - exp(-0.32 * t)) / 0.32;
+      vec3 p = aDir * d; float sw = t * 0.3 * (aRand - 0.5); float cs = cos(sw), sn = sin(sw);
+      p.xz = vec2(p.x * cs - p.z * sn, p.x * sn + p.z * cs);
+      vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mv;
+      gl_PointSize = (uT < 0.0 || mv.z > -0.3) ? 0.0 : psz(aSize, mv);
+      vColor = color * 0.45; vA = smoothstep(0.0, 0.25, t) * (1.0 - smoothstep(6.0, 10.0, t));
+    }`, { uT: { value: -1 } });
+  const burst = new THREE.Points(bg, burstMat); burst.frustumCulled = false; burst.visible = false;
+  burst.position.y = 0; scene.add(burst);
+
+  /* lubang hitam + cincin */
+  const hole = new THREE.Mesh(new THREE.SphereGeometry(1.25, 48, 32), new THREE.MeshBasicMaterial({ color: 0x000000 }));
+  scene.add(hole);
+  const coreGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex([[0, 'rgba(255,255,255,1)'], [0.2, 'rgba(255,190,225,.8)'], [0.5, 'rgba(255,79,154,.25)'], [1, 'rgba(255,79,154,0)']]), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+  coreGlow.scale.setScalar(6); scene.add(coreGlow);
+  const ringMat = new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uOpacity: { value: 0 }, uA: { value: col('#ffe6f2') }, uB: { value: col('#ff4f9a') } },
+    vertexShader: 'varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: `uniform float uTime; uniform float uOpacity; uniform vec3 uA; uniform vec3 uB; varying vec2 vP;
+      void main(){ float r = length(vP); float ang = atan(vP.y, vP.x); float t = (r - 1.45) / 2.75;
+        float inner = exp(-t * 5.0); float streak = 0.65 + 0.35 * sin(ang * 7.0 - uTime * 2.0 + r * 3.0) * sin(ang * 3.0 + uTime);
+        float edge = smoothstep(0.0, 0.05, t) * smoothstep(1.0, 0.55, t); float a = (inner * 0.85 + 0.12) * streak * edge * uOpacity;
+        gl_FragColor = vec4(mix(uB, uA, inner), a); }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide
+  });
+  const ring = new THREE.Mesh(new THREE.RingGeometry(1.45, 4.2, 128, 1), ringMat); ring.rotation.x = -Math.PI / 2 + 0.12; scene.add(ring);
+  const photonMat = new THREE.MeshBasicMaterial({ color: col('#ffd3e8'), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+  const photon = new THREE.Mesh(new THREE.RingGeometry(1.27, 1.42, 96), photonMat); scene.add(photon);
+
+  /* hati partikel */
+  const HC = 8.4, HS = 0.32, hp = [], hy = [], hr = [], hs = [], hc = [];
+  const heartXY = t => [16 * Math.pow(Math.sin(t), 3), 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)];
+  const oPal = ['#ff3d7f', '#ff8fc0', '#ffe1ee', '#ff5f9e'].map(col), fPal = ['#ff4f93', '#c2185b', '#ff7ab0'].map(col);
+  const pushH = (x, y, z, s, c) => { hp.push(x, y, z); hy.push((y / HS + 17) / 29); hr.push(Math.random()); hs.push(s); hc.push(c.r, c.g, c.b); };
+  const arc = [0], SEG = 2000;
+  for (let k = 1; k <= SEG; k++) { const [a1, b1] = heartXY((k - 1) / SEG * Math.PI * 2), [a2, b2] = heartXY(k / SEG * Math.PI * 2); arc.push(arc[k - 1] + Math.hypot(a2 - a1, b2 - b1)); }
+  const tByLen = () => { const L = Math.random() * arc[SEG]; let lo = 0, hi = SEG; while (lo < hi) { const m = (lo + hi) >> 1; arc[m] < L ? lo = m + 1 : hi = m; } return lo / SEG * Math.PI * 2; };
+  for (let i = 0; i < 6500; i++) {
+    const [x, y] = heartXY(tByLen()), a = Math.random() * Math.PI * 2, rr = Math.pow(Math.random(), 0.7) * 0.32;
+    const c = oPal[i % 4].clone().multiplyScalar(0.26);
+    pushH(x * HS + Math.cos(a) * rr, y * HS + Math.sin(a) * rr, gauss() * 0.35, rand(0.11, 0.2), c);
+  }
+  for (let i = 0; i < 6000; i++) {
+    const [x, y] = heartXY(Math.random() * Math.PI * 2), u = Math.sqrt(Math.random()) * 0.95, cy0 = -1;
+    const px = x * u, py = cy0 + (y - cy0) * u, z = (Math.random() * 2 - 1) * 1.4 * Math.sqrt(Math.max(0, 1 - u * u));
+    pushH(px * HS, py * HS, z, rand(0.08, 0.16), fPal[i % 3].clone().multiplyScalar(0.1));
+  }
+  const hg = new THREE.BufferGeometry();
+  hg.setAttribute('position', new THREE.Float32BufferAttribute(hp, 3)); hg.setAttribute('aY01', new THREE.Float32BufferAttribute(hy, 1));
+  hg.setAttribute('aRand', new THREE.Float32BufferAttribute(hr, 1)); hg.setAttribute('aSize', new THREE.Float32BufferAttribute(hs, 1));
+  hg.setAttribute('color', new THREE.Float32BufferAttribute(hc, 3));
+  const heartMat = pointsMat(`attribute float aY01; attribute float aRand; attribute float aSize; attribute vec3 color;
+    uniform float uGrow; uniform float uBeat; uniform float uHC; varying vec3 vColor; varying float vA;
+    void main(){
+      float l = clamp((uGrow * 1.35 - aY01 - aRand * 0.15) / 0.2, 0.0, 1.0); l = l * l * (3.0 - 2.0 * l);
+      vec3 core = vec3(0.0, -uHC, 0.0);
+      vec3 p = mix(core, position * (1.0 + uBeat), l);
+      p += vec3(sin(uTime * 2.0 + aRand * 30.0), cos(uTime * 1.7 + aRand * 20.0), 0.0) * 0.03;
+      vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mv;
+      gl_PointSize = psz(aSize * (1.0 + uBeat * 2.0), mv);
+      vColor = color * (1.0 + uBeat * 4.0) * (1.0 + (1.0 - l) * 1.5); vA = l;
+    }`, { uGrow: { value: 0 }, uBeat: { value: 0 }, uHC: { value: HC } });
+  const heart = new THREE.Points(hg, heartMat); heart.frustumCulled = false; heart.position.y = HC; scene.add(heart);
+
+  /* teks mengorbit */
+  const RW = 4096, RH = 256, rc = document.createElement('canvas'); rc.width = RW; rc.height = RH;
+  const rx = rc.getContext('2d'); let rfs = 170; rx.font = `700 ${rfs}px "Dancing Script", cursive`;
+  const maxW = RW / 2 - 140, tw = rx.measureText(TEKS.teksOrbit).width; if (tw > maxW) rfs *= maxW / tw;
+  rx.font = `700 ${rfs}px "Dancing Script", cursive`; rx.textAlign = 'center'; rx.textBaseline = 'middle';
+  rx.shadowColor = '#ff4f9a'; rx.shadowBlur = 26; rx.fillStyle = '#fff0f7';
+  for (let k = 0; k < 2; k++) { rx.fillText(TEKS.teksOrbit, (k + 0.5) * RW / 2, RH / 2); rx.fillText(TEKS.teksOrbit, (k + 0.5) * RW / 2, RH / 2); }
+  const rtex = canvasTex(rc); rtex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const RR = 10.5, ribbonMat = new THREE.MeshBasicMaterial({ map: rtex, transparent: true, opacity: 0, depthWrite: false, side: THREE.FrontSide, color: new THREE.Color(1, 1, 1) });
+  const ribbon = new THREE.Mesh(new THREE.CylinderGeometry(RR, RR, 2 * Math.PI * RR * RH / RW, 128, 1, true), ribbonMat);
+  ribbon.position.y = HC; ribbon.rotation.z = 0.06; scene.add(ribbon);
+
+  /* hati merah blur beterbangan */
+  const flyN = 140, fly = new Float32Array(flyN * 3), flyV = [];
+  for (let i = 0; i < flyN; i++) { fly.set([rand(-32, 32), rand(-12, 34), rand(-32, 32)], i * 3); flyV.push({ v: rand(0.6, 1.6), ph: rand(0, 6.28) }); }
+  const fg = new THREE.BufferGeometry(); const flyAttr = new THREE.BufferAttribute(fly, 3).setUsage(THREE.DynamicDrawUsage); fg.setAttribute('position', flyAttr);
+  const flyMat = new THREE.PointsMaterial({ map: blurHeartTex(), size: 2.4, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+  const flyPts = new THREE.Points(fg, flyMat); flyPts.frustumCulled = false; scene.add(flyPts);
+
+  /* kembang api langit belakang */
+  const fw = new Fireworks({ max: 3000, scale: 3, burst: 200, interval: [1.8, 3.8], sound: (type) => { if (currentName === 'galaxy') type === 'launch' ? SFX.launch(rand(-0.6, 0.6), 0.22) : setTimeout(() => SFX.boom(rand(-0.6, 0.6), 0.3), 180); }, spawn: () => {
+    const a = orbit.theta + Math.PI + rand(-0.5, 0.5), d = rand(140, 170);
+    return { x: Math.sin(a) * d, y: -40, z: Math.cos(a) * d, ty: rand(0, 32) };
+  } });
+  fw.active = false; scene.add(fw.points);
+
+  let t = 0, T = -1, uiShown = false, prevBt = 0, rose = false;
+  const v3 = new THREE.Vector3();
+  return {
+    scene, camera, orbit, bloom: [0.68, 0.4, 0.14],
+    start() {
+      if (T >= 0) return; T = 0; burst.visible = true; SFX.galaxyBurst();
+      const dir = camera.position.clone().sub(new THREE.Vector3(0, 0, 0)).normalize();
+      for (let i = 0; i < BN; i++) { v3.randomDirection().addScaledVector(dir, rand(0.4, 1.7)).normalize(); bDir.set([v3.x, v3.y, v3.z], i * 3); }
+      bDirAttr.needsUpdate = true;
+    },
+    resize(w, h) { camera.aspect = w / h; camera.updateProjectionMatrix(); },
+    update(dt) {
+      t += dt; [galMat, burstMat, heartMat].forEach(m => m.uniforms.uTime.value = t); ringMat.uniforms.uTime.value = t;
+      if (T >= 0) T += dt;
+      const S = T < 0 ? -1 : T;
+      burstMat.uniforms.uT.value = S; if (S > 10.5) burst.visible = false;
+      galMat.uniforms.uForm.value = clamp((S - 2.5) / 5.5, 0, 1);
+      const flash = S < 0 ? 0.25 : S < 1.5 ? smooth(0, 1.5, S) * 3 : 1 + 2 * Math.exp(-(S - 1.5) * 0.6);
+      coreGlow.scale.setScalar(4.5 + flash * 2.2); coreGlow.material.opacity = Math.min(0.85, 0.15 + flash * 0.18);
+      ringMat.uniforms.uOpacity.value = smooth(7, 10, S) * 0.55; photonMat.opacity = smooth(7, 10, S) * 0.5;
+      heartMat.uniforms.uGrow.value = smooth(8.5, 11.5, S); if (!rose && S > 8.5) { rose = true; SFX.rise(); }
+      const bt = t % 1.15;
+      if (S > 11.5 && currentName === 'galaxy') { if (prevBt < 0.1 && bt >= 0.1) SFX.thump(0.8); if (prevBt < 0.34 && bt >= 0.34) SFX.thump(0.5); }
+      prevBt = bt;
+      const beat = Math.exp(-Math.pow(bt - 0.1, 2) * 220) + 0.6 * Math.exp(-Math.pow(bt - 0.34, 2) * 220);
+      heartMat.uniforms.uBeat.value = 0.06 * beat * smooth(11, 12, S);
+      const late = smooth(10, 11.5, S); ribbonMat.opacity = late; flyMat.opacity = late * 0.55;
+      fw.active = S > 10; fw.update(dt);
+      if (!uiShown && S > 11) { uiShown = true; SFX.sparkle(); orbit.input = true; $('btnMemories').classList.add('show'); $('hint3').classList.add('show'); setTimeout(() => $('hint3').classList.remove('show'), 5000); }
+      ribbon.rotation.y -= dt * 0.35;
+      if (late > 0) for (let i = 0; i < flyN; i++) {
+        const j = i * 3, f = flyV[i]; fly[j + 1] += f.v * dt; fly[j] += Math.sin(t * 0.8 + f.ph) * dt * 0.6;
+        if (fly[j + 1] > 34) fly[j + 1] = -12;
+      }
+      flyAttr.needsUpdate = true;
+      orbit.update(dt);
+      heart.rotation.y = Math.atan2(camera.position.x, camera.position.z);
+      photon.lookAt(camera.position);
+    }
+  };
+}
+
+/* =============== ADEGAN 4: PLANET KENANGAN =============== */
+function createPlanet(items, atlasTex, grid) {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#06030c');
+  const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 900);
+  const orbit = new Orbit(camera, { target: new THREE.Vector3(0, 0, 0), radius: portrait() ? 66 : 48, minR: 7, maxR: 95, phi: 1.12, auto: 0.06 });
+  scene.add(makeStars(2200, 300, 450));
+
+  /* bokeh */
+  const KN = 70, kp = new Float32Array(KN * 3), ks = new Float32Array(KN), kc = new Float32Array(KN * 3);
+  const kPal = ['#8dffb5', '#ffe680', '#c49bff'].map(col);
+  for (let i = 0; i < KN; i++) { const v = new THREE.Vector3().randomDirection().multiplyScalar(rand(170, 260)); kp.set([v.x, v.y, v.z], i * 3); ks[i] = rand(7, 18); const c = kPal[i % 3].clone().multiplyScalar(rand(0.1, 0.26)); kc.set([c.r, c.g, c.b], i * 3); }
+  const kg = new THREE.BufferGeometry(); kg.setAttribute('position', new THREE.BufferAttribute(kp, 3)); kg.setAttribute('aSize', new THREE.BufferAttribute(ks, 1)); kg.setAttribute('color', new THREE.BufferAttribute(kc, 3));
+  const bokehMat = new THREE.ShaderMaterial({
+    uniforms: { uViewH: U_VIEWH, uMaxPt: { value: 4000 } },
+    vertexShader: `uniform float uViewH; uniform float uMaxPt; attribute float aSize; attribute vec3 color; varying vec3 vColor; ${PS}
+      void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); gl_Position = projectionMatrix * mv; gl_PointSize = psz(aSize, mv); vColor = color; }`,
+    fragmentShader: `varying vec3 vColor; void main(){ float r = length(gl_PointCoord - 0.5); if (r > 0.5) discard;
+      float a = smoothstep(0.5, 0.45, r) * (0.55 + 0.45 * smoothstep(0.3, 0.47, r)); gl_FragColor = vec4(vColor, a); }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+  });
+  const bokeh = new THREE.Points(kg, bokehMat); bokeh.frustumCulled = false; bokeh.renderOrder = -1; scene.add(bokeh);
+
+  /* planet mutiara */
+  const planet = new THREE.Mesh(new THREE.SphereGeometry(7, 96, 64), new THREE.MeshPhysicalMaterial({
+    color: col('#e88fb5'), roughness: 0.28, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.08,
+    iridescence: 1, iridescenceIOR: 1.35, sheen: 0.5, sheenColor: col('#ffd6ea'), envMapIntensity: 0.45
+  }));
+  scene.add(planet);
+  const sun = new THREE.DirectionalLight('#ffffff', 1.1); sun.position.set(12, 10, 8); scene.add(sun);
+  const rim = new THREE.PointLight('#ff6fb5', 30, 60); rim.position.set(-12, -4, -10); scene.add(rim);
+  scene.add(new THREE.AmbientLight('#ffd6ea', 0.12));
+  const atm = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex([[0, 'rgba(255,170,210,.0)'], [0.42, 'rgba(255,170,210,.0)'], [0.5, 'rgba(255,170,210,.16)'], [1, 'rgba(255,120,180,0)']]), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+  atm.scale.setScalar(25); scene.add(atm);
+
+  const tilt = new THREE.Group(); tilt.rotation.set(0.32, 0, 0.12); scene.add(tilt);
+  const dashMat = (n, c, sp, op) => new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uN: { value: n }, uS: { value: sp }, uC: { value: col(c) }, uO: { value: op } },
+    vertexShader: 'varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: `uniform float uTime; uniform float uN; uniform float uS; uniform vec3 uC; uniform float uO; varying vec2 vP;
+      void main(){ float a = atan(vP.y, vP.x) / 6.28318 + 0.5; if (fract(a * uN + uTime * uS) < 0.45) discard; gl_FragColor = vec4(uC, uO); }`,
+    transparent: true, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending
+  });
+  const dashes = [[9.2, 0.14, 90, '#ffffff', 0.05, 0.9], [10.4, 0.1, 140, '#ffc2de', -0.03, 0.7], [11.6, 0.18, 60, '#ffe6f2', 0.02, 0.6]].map(([r, w, n, c, sp, op]) => {
+    const m = new THREE.Mesh(new THREE.RingGeometry(r, r + w, 256, 1), dashMat(n, c, sp, op)); m.rotation.x = -Math.PI / 2; tilt.add(m); return m;
+  });
+
+  /* kartu mini */
+  const CN = 380, CW = 1.0, CH = 1.25, centers = new Float32Array(CN * 3), photo = new Float32Array(CN), crd = new Float32Array(CN);
+  for (let i = 0; i < CN; i++) {
+    const r = Math.sqrt(rand(15 * 15, 32 * 32)), a = Math.random() * Math.PI * 2;
+    centers.set([Math.cos(a) * r, gauss() * 0.5, Math.sin(a) * r], i * 3); photo[i] = i % items.length; crd[i] = Math.random();
+  }
+  const plane = new THREE.PlaneGeometry(1, 1), cg = new THREE.InstancedBufferGeometry();
+  cg.index = plane.index; cg.setAttribute('position', plane.attributes.position); cg.setAttribute('uv', plane.attributes.uv);
+  cg.setAttribute('aCenter', new THREE.InstancedBufferAttribute(centers, 3)); cg.setAttribute('aPhoto', new THREE.InstancedBufferAttribute(photo, 1));
+  cg.setAttribute('aRand', new THREE.InstancedBufferAttribute(crd, 1)); cg.instanceCount = CN;
+  const NEAR = 12, FAR = 22;
+  const cardMat = new THREE.ShaderMaterial({
+    uniforms: { uAtlas: { value: atlasTex }, uGrid: { value: new THREE.Vector2(grid.cols, grid.rows) }, uCell: { value: new THREE.Vector2(grid.cu, grid.cv) }, uNear: { value: NEAR }, uFar: { value: FAR }, uSize: { value: new THREE.Vector2(CW, CH) }, uTime: { value: 0 } },
+    vertexShader: `attribute vec3 aCenter; attribute float aPhoto; attribute float aRand; uniform vec2 uGrid; uniform vec2 uCell; uniform float uNear; uniform float uFar; uniform vec2 uSize; uniform float uTime;
+      varying vec2 vUv; varying vec2 vAtlas; varying float vReveal; varying float vRand;
+      void main(){
+        vec4 mv = modelViewMatrix * vec4(aCenter, 1.0); float reveal = 1.0 - smoothstep(uNear, uFar, -mv.z);
+        mv.xy += position.xy * uSize * mix(1.15, 1.0, reveal);
+        gl_Position = projectionMatrix * mv; vUv = uv; vReveal = reveal; vRand = aRand;
+        float c = mod(aPhoto, uGrid.x), r = floor(aPhoto / uGrid.x);
+        vAtlas = vec2((c + uv.x) * uCell.x, 1.0 - (r + 1.0 - uv.y) * uCell.y);
+      }`,
+    fragmentShader: `uniform sampler2D uAtlas; uniform vec2 uSize; uniform float uTime; varying vec2 vUv; varying vec2 vAtlas; varying float vReveal; varying float vRand;
+      float sdBox(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
+      void main(){
+        float asp = uSize.x / uSize.y; vec2 p = (vUv - 0.5) * vec2(asp, 1.0);
+        float d = sdBox(p, vec2(0.5 * asp, 0.5), 0.07); float aa = 0.012;
+        float mask = 1.0 - smoothstep(-aa, aa, d);
+        vec3 ph = texture2D(uAtlas, vAtlas).rgb * 0.88; ph = mix(ph, vec3(1.0, 0.93, 0.96), smoothstep(-0.035 - aa, -0.035, d));
+        float r = length(vUv - 0.5); float dust = exp(-r * r * 26.0) * (0.75 + 0.25 * sin(uTime * 3.0 + vRand * 40.0));
+        vec3 dc = mix(vec3(1.0, 0.75, 0.88), vec3(1.0, 0.92, 0.7), vRand) * 1.6;
+        float a = mix(dust, mask, vReveal); vec3 c = mix(dc, ph, vReveal);
+        if (a < mix(0.05, 0.5, step(0.5, vReveal))) discard;
+        gl_FragColor = vec4(c, a);
+      }`,
+    transparent: true, depthWrite: true
+  });
+  const cards = new THREE.Mesh(cg, cardMat); cards.frustumCulled = false; tilt.add(cards);
+
+  let t = 0; const w = new THREE.Vector3(), ringPt = new THREE.Vector3(), ORIGIN = new THREE.Vector3();
+  return {
+    scene, camera, orbit, bloom: [0.5, 0.45, 0.88],
+    resize(wd, h) { camera.aspect = wd / h; camera.updateProjectionMatrix(); },
+    update(dt) {
+      t += dt; cardMat.uniforms.uTime.value = t; dashes.forEach(m => m.material.uniforms.uTime.value = t);
+      planet.rotation.y += dt * 0.08; cards.rotation.y += dt * 0.025;
+      const z = 1 - smooth(10, 52, orbit.radius); tilt.updateMatrixWorld();
+      ringPt.set(Math.sin(orbit.theta) * 23, 0, Math.cos(orbit.theta) * 23).applyMatrix4(tilt.matrixWorld);
+      orbit.target.lerpVectors(ORIGIN, ringPt, z * z * (3 - 2 * z));
+      orbit.update(dt);
+    },
+    pick(x, y) {
+      cards.updateMatrixWorld(); camera.updateMatrixWorld();
+      const k = camera.projectionMatrix.elements[5] * innerHeight / 2; let best = -1, bestD = 1e9;
+      for (let i = 0; i < CN; i++) {
+        w.fromArray(centers, i * 3).applyMatrix4(cards.matrixWorld); const vz = -w.clone().applyMatrix4(camera.matrixWorldInverse).z;
+        if (vz < 0.5) continue; const rv = 1 - smooth(NEAR, FAR, vz); if (rv < 0.5) continue;
+        w.project(camera); const sx = (w.x + 1) / 2 * innerWidth, sy = (1 - w.y) / 2 * innerHeight, s = (1.15 - 0.15 * rv) * k / vz;
+        if (Math.abs(x - sx) < CW * s / 2 && Math.abs(y - sy) < CH * s / 2 && vz < bestD) { bestD = vz; best = i; }
+      }
+      return best < 0 ? null : items[photo[best]];
+    }
+  };
+}
+
+/* ---------- Foto & atlas ---------- */
+const loadImg = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+const GRADS = [['#ff7eb6', '#7a2cff'], ['#ffb86b', '#ff4f9a'], ['#6bd6ff', '#b36bff'], ['#ff9a8b', '#ff6a88'], ['#a1ffce', '#faffd1'], ['#f6d365', '#fda085'], ['#ff758c', '#ff7eb3'], ['#c471f5', '#fa71cd'], ['#48c6ef', '#6f86d6'], ['#fbc2eb', '#a6c1ee']];
+function drawGradientCard(x, w, h, n) {
+  const [a, b] = GRADS[(n - 1) % GRADS.length], g = x.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  x.fillStyle = 'rgba(255,255,255,.9)'; heartPath(x, w * 0.5, h * 0.3, w * 0.22); x.fill();
+  x.fillStyle = '#ffffff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = 'rgba(0,0,0,.25)'; x.shadowBlur = w * 0.03;
+  x.font = `700 ${w * 0.42}px "Dancing Script", cursive`; x.fillText(String(n), w / 2, h * 0.6);
+  x.font = `700 ${w * 0.075}px Quicksand, sans-serif`; x.fillText(TEKS.labelKartu, w / 2, h * 0.84); x.shadowBlur = 0;
+}
+function coverDraw(x, im, dx, dy, w, h) {
+  const s = Math.max(w / im.naturalWidth, h / im.naturalHeight), sw = w / s, sh = h / s;
+  x.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, dx, dy, w, h);
+}
+async function buildItems() {
+  const imgs = await Promise.all(Array.from({ length: JUMLAH_FOTO }, (_, i) => loadImg(`foto/${i + 1}.jpg`)));
+  let items = imgs.map((im, i) => im && { img: im, src: im.src, caption: TEKS.caption[i] || '', n: i + 1 }).filter(Boolean);
+  if (!items.length) items = Array.from({ length: JUMLAH_FOTO }, (_, i) => {
+    const c = document.createElement('canvas'); c.width = 720; c.height = 900; drawGradientCard(c.getContext('2d'), 720, 900, i + 1);
+    return { canvas: c, src: c.toDataURL('image/jpeg', 0.9), caption: TEKS.caption[i] || '', n: i + 1 };
+  });
+  const cols = Math.min(items.length, 5), rows = Math.ceil(items.length / cols), cw = 320, ch = 400;
+  const ac = document.createElement('canvas'); ac.width = THREE.MathUtils.ceilPowerOfTwo(cols * cw); ac.height = THREE.MathUtils.ceilPowerOfTwo(rows * ch); const ax = ac.getContext('2d');
+  items.forEach((it, i) => {
+    const dx = (i % cols) * cw, dy = Math.floor(i / cols) * ch;
+    if (it.img) coverDraw(ax, it.img, dx, dy, cw, ch); else ax.drawImage(it.canvas, dx, dy, cw, ch);
+  });
+  const tex = canvasTex(ac); tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); tex.minFilter = THREE.LinearMipmapLinearFilter;
+  return { items, tex, grid: { cols, rows, cu: cw / ac.width, cv: ch / ac.height } };
+}
+
+/* ---------- Musik ---------- */
+/* Lagu utama: ganti FILE_LAGU dengan nama file mp3 lain jika mau. Jika file tidak bisa diputar,
+   otomatis memakai musik box sintetis (Web Audio) dengan melodi yang sama. */
+const FILE_LAGU = 'lagu.mp3', VOLUME = 0.8;
+const music = new Audio(); music.src = FILE_LAGU; music.loop = true; music.preload = 'auto'; music.volume = 0;
+let mode = 'file', playing = false, wanted = false, synth = null;
+
+function makeSynth() {
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+  const ctx = new AC(), master = ctx.createGain(); master.gain.value = 0;
+  const delay = ctx.createDelay(1), fb = ctx.createGain(), wet = ctx.createGain();
+  delay.delayTime.value = 0.28; fb.gain.value = 0.32; wet.gain.value = 0.35;
+  master.connect(ctx.destination); master.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(ctx.destination);
+  const N = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  const hz = n => 440 * Math.pow(2, (12 * (+n.slice(1) + 1) + N[n[0]] - 69) / 12);
+  const MEL = 'E5 1,G5 1,C6 1.5,B5 .5,D6 1,B5 1,G5 2,C6 1,A5 1,E5 1,A5 1,G5 1,F5 1,E5 1,D5 1,E5 1,G5 1,C6 1.5,D6 .5,E6 1,D6 1,B5 2,A5 1,C6 1,F6 1.5,E6 .5,D6 2,G5 2,E6 1.5,D6 .5,C6 2,C6 1.5,B5 .5,A5 2,G5 1,C6 1,E6 1,G6 1,F6 1,E6 1,D6 2,C6 1,E6 1,A6 1.5,G6 .5,F6 1,E6 1,D6 1,C6 1,B5 1,D6 1,G6 2,C6 4'
+    .split(',').map(x => { const [n, d] = x.split(' '); return [n, +d]; });
+  const CH = { C: ['C4', 'E4', 'G4'], G: ['B3', 'D4', 'G4'], Am: ['A3', 'C4', 'E4'], F: ['A3', 'C4', 'F4'] };
+  const ROOT = { C: 'C3', G: 'G2', Am: 'A2', F: 'F2' };
+  const PROG = ['C', 'G', 'Am', 'F', 'C', 'G', 'F', 'G', 'Am', 'F', 'C', 'G', 'Am', 'F', 'G', 'C'];
+  const BEAT = 60 / 84, events = [];
+  let t = 0; for (const [n, d] of MEL) { events.push([t, n, d, 'box']); t += d; }
+  PROG.forEach((c, i) => { CH[c].forEach(n => events.push([i * 4, n, 4, 'pad'])); events.push([i * 4, ROOT[c], 2, 'bass'], [i * 4 + 2, ROOT[c], 2, 'bass']); });
+  events.sort((a, b) => a[0] - b[0]);
+  const LOOP = 64 * BEAT;
+  function voice(time, n, dur, kind) {
+    const f = hz(n), g = ctx.createGain(), o = ctx.createOscillator(); o.frequency.value = f;
+    const peak = kind === 'box' ? 0.16 : kind === 'pad' ? 0.035 : 0.12, len = kind === 'box' ? 2.2 : dur * BEAT + 0.6;
+    o.type = kind === 'pad' ? 'triangle' : 'sine';
+    g.gain.setValueAtTime(0.0001, time);
+    if (kind === 'pad') { g.gain.linearRampToValueAtTime(peak, time + 0.5); g.gain.setValueAtTime(peak, time + dur * BEAT); g.gain.linearRampToValueAtTime(0.0001, time + len); }
+    else { g.gain.exponentialRampToValueAtTime(peak, time + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, time + len); }
+    o.connect(g); g.connect(master); o.start(time); o.stop(time + len + 0.05);
+    if (kind === 'box') { const o2 = ctx.createOscillator(), g2 = ctx.createGain(); o2.frequency.value = f * 2; g2.gain.setValueAtTime(0.0001, time); g2.gain.exponentialRampToValueAtTime(peak * 0.3, time + 0.008); g2.gain.exponentialRampToValueAtTime(0.0001, time + 0.6); o2.connect(g2); g2.connect(master); o2.start(time); o2.stop(time + 0.7); }
+  }
+  let loopStart = 0, idx = 0, timer = null;
+  function schedule() {
+    const ahead = ctx.currentTime + 1.2;
+    while (true) {
+      if (idx >= events.length) { idx = 0; loopStart += LOOP; }
+      const e = events[idx], at = loopStart + e[0] * BEAT; if (at > ahead) break;
+      if (at >= ctx.currentTime - 0.05) voice(at, e[1], e[2], e[3]); idx++;
+    }
+  }
+  return {
+    ctx,
+    play() { ctx.resume(); if (!timer) { loopStart = ctx.currentTime + 0.1; idx = 0; timer = setInterval(schedule, 250); schedule(); } master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(0.9, ctx.currentTime + 1.5); },
+    pause() { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.3); setTimeout(() => { if (!playing) { clearInterval(timer); timer = null; ctx.suspend(); } }, 400); }
+  };
+}
+function useSynth() {
+  if (mode === 'synth') return; mode = 'synth'; music.pause();
+  synth = synth || makeSynth(); if (synth && wanted) { synth.play(); setPlaying(true); }
+}
+music.addEventListener('error', useSynth);
+function setPlaying(v) {
+  playing = v; const b = $('musicBtn'); b.classList.toggle('muted', !v); b.classList.toggle('playing', v);
+  b.setAttribute('aria-pressed', String(v)); if (v) $('touchHint').style.display = 'none';
+}
+function fadeInFile() { const iv = setInterval(() => { music.volume = Math.min(VOLUME, music.volume + 0.04); if (music.volume >= VOLUME || music.paused) clearInterval(iv); }, 120); }
+function playMusic() {
+  wanted = true; SFX.unlock();
+  if (mode === 'synth') { synth = synth || makeSynth(); if (synth) { synth.play(); setPlaying(true); } return; }
+  if (!synth) synth = makeSynth();
+  if (synth) synth.ctx.resume();
+  music.play().then(() => { setPlaying(true); fadeInFile(); }).catch(err => { if (err && err.name === 'NotAllowedError') { wanted = false; return; } useSynth(); });
+}
+function pauseMusic() { wanted = false; SFX.setEnabled(false); setPlaying(false); if (mode === 'synth') synth && synth.pause(); else music.pause(); }
+document.addEventListener('pointerdown', e => { if (!wanted && e.target.id !== 'musicBtn') playMusic(); }, true);
+$('musicBtn').addEventListener('click', () => (playing ? pauseMusic() : playMusic()));
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { if (mode === 'synth') synth && synth.pause(); else music.pause(); }
+  else if (wanted) { if (mode === 'synth') synth && synth.play(); else music.play().catch(() => {}); }
+});
+
+/* ---------- UI teks ---------- */
+const wordsHTML = s => s.split(' ').map((w, i) => `<span class="w" style="animation-delay:${(i * 0.07).toFixed(2)}s,${(i * 0.07).toFixed(2)}s">${w}</span>`).join(' ');
+$('sub1').innerHTML = wordsHTML(TEKS.sub[0]); $('sub2').innerHTML = wordsHTML(TEKS.sub[1]);
+$('btnOpen').textContent = TEKS.tombolBuka; $('cardTitle').textContent = TEKS.kartuJudul; $('btnGalaxy').textContent = TEKS.tombolKartu;
+$('btnMemories').textContent = TEKS.tombolKenangan; $('btnBack').textContent = TEKS.tombolKembali;
+$('hint3').textContent = TEKS.petunjukGalaksi; $('hint4').textContent = TEKS.petunjukPlanet; $('viewerClose').textContent = TEKS.tutupFoto;
+$('touchHint').textContent = TEKS.sentuhMusik;
+
+/* ---------- Init ---------- */
+await Promise.race([Promise.all([document.fonts.load('700 100px "Dancing Script"'), document.fonts.load('700 20px Quicksand')]), new Promise(r => setTimeout(r, 3000))]);
+let S1 = null, G = null, P = null, current = null, currentName = '';
+S1 = createScene1(); G = createGalaxy();
+const memories = await buildItems();
+P = createPlanet(memories.items, memories.tex, memories.grid);
+applySize();
+
+function setScene(name) {
+  currentName = name; current = { s1: S1, galaxy: G, planet: P }[name];
+  renderPass.scene = current.scene; renderPass.camera = current.camera;
+  [bloom.strength, bloom.radius, bloom.threshold] = current.bloom;
+  ['s1ui', 's2ui', 's3ui', 's4ui'].forEach(id => $(id).classList.remove('on'));
+}
+function fadeTo(fn) { SFX.whoosh(1.1, 0.7); $('fade').classList.add('on'); setTimeout(() => { fn(); requestAnimationFrame(() => requestAnimationFrame(() => $('fade').classList.remove('on'))); }, 480); }
+let galaxyStarted = false;
+$('btnOpen').addEventListener('click', () => fadeTo(() => { setScene('galaxy'); if (!galaxyStarted) $('s2ui').classList.add('on'); else $('s3ui').classList.add('on'); }));
+$('btnGalaxy').addEventListener('click', () => { galaxyStarted = true; $('card').classList.add('hide'); G.start(); setTimeout(() => { $('s2ui').classList.remove('on'); $('s3ui').classList.add('on'); }, 700); });
+$('btnMemories').addEventListener('click', () => fadeTo(() => { setScene('planet'); $('s4ui').classList.add('on'); $('btnBack').classList.add('show'); $('hint4').classList.add('show'); setTimeout(() => $('hint4').classList.remove('show'), 6000); }));
+$('btnBack').addEventListener('click', () => fadeTo(() => { setScene('galaxy'); $('s3ui').classList.add('on'); }));
+
+/* ---------- Input sentuh ---------- */
+const pointers = new Map(); let tap = null, pinch = 0;
+const orbitNow = () => (current && current.orbit && current.orbit.input && !$('viewer').classList.contains('on')) ? current.orbit : null;
+const pDist = () => { const [a, b] = [...pointers.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+canvas.addEventListener('pointerdown', e => {
+  try { canvas.setPointerCapture(e.pointerId); } catch (_) {} pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 1) tap = { x: e.clientX, y: e.clientY, t: performance.now(), moved: false }; else { tap = null; pinch = pDist(); }
+  const o = orbitNow(); if (o) { o.dragging = true; o.vT = o.vP = 0; o.idle = 0; }
+});
+canvas.addEventListener('pointermove', e => {
+  const prev = pointers.get(e.pointerId); if (!prev) return;
+  const dx = e.clientX - prev.x, dy = e.clientY - prev.y; pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  const o = orbitNow(); if (!o) return;
+  if (pointers.size === 1) {
+    if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 9) tap.moved = true;
+    if (!tap || tap.moved) o.rotate(dx, dy);
+  } else if (pointers.size === 2) { const d = pDist(); if (pinch > 0 && d > 0) o.zoom(pinch / d); pinch = d; }
+});
+function endPointer(e) {
+  if (!pointers.has(e.pointerId)) return; pointers.delete(e.pointerId);
+  const o = current && current.orbit;
+  if (pointers.size === 0) {
+    if (o) o.dragging = false;
+    if (e.type === 'pointerup' && tap && !tap.moved && performance.now() - tap.t < 450) onTap(e.clientX, e.clientY);
+    tap = null; pinch = 0;
+  } else if (pointers.size === 1) { pinch = 0; tap = null; }
+}
+canvas.addEventListener('pointerup', endPointer); canvas.addEventListener('pointercancel', endPointer);
+canvas.addEventListener('wheel', e => { e.preventDefault(); const o = orbitNow(); if (o) o.zoom(1 + clamp(e.deltaY, -100, 100) * 0.0015); }, { passive: false });
+document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('dblclick', e => e.preventDefault());
+
+function onTap(x, y) {
+  if (currentName !== 'planet') return;
+  const it = P.pick(x, y); if (!it) return;
+  $('viewerImg').src = it.src; $('viewerImg').alt = it.caption || `Kenangan ${it.n}`; $('viewerCap').textContent = it.caption;
+  $('viewer').classList.add('on'); SFX.sparkle();
+}
+$('viewer').addEventListener('click', () => { $('viewer').classList.remove('on'); SFX.soft(); });
+
+/* ---------- Loop + pixel ratio adaptif ---------- */
+setScene('s1'); $('s1ui').classList.add('on');
+$('loading').style.opacity = 0; setTimeout(() => $('loading').remove(), 700);
+window.addEventListener('resize', applySize);
+let last = performance.now(), acc = 0, frames = 0, warm = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  const raw = (now - last) / 1000, dt = Math.min(raw, 0.05); last = now;
+  current.update(dt); composer.render(dt);
+  warm += raw; if (warm < 2.5) return;
+  acc += raw; frames++;
+  if (acc > 1.5) { const fps = frames / acc; if (fps < 55 && pr > 1) { pr = Math.max(1, pr * 0.8); applySize(); } acc = 0; frames = 0; }
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
